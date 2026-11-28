@@ -5,6 +5,7 @@ import Header from '@/components/header';
 import Main from '@/components/main';
 
 import { geistSans, geistMono } from './fonts';
+import { Providers } from './providers';
 
 import './globals.css';
 
@@ -21,9 +22,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.className} ${geistMono.className}`}>
-        <Header />
-        <Main>{children}</Main>
-        <Footer />
+        <Providers>
+          <Header />
+          <Main>{children}</Main>
+          <Footer />
+        </Providers>
       </body>
     </html>
   );

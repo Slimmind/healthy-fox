@@ -1,0 +1,44 @@
+.container {
+  width: 100%;
+  padding: 60px 10px;
+}
+
+.error {
+  margin: 16px 24px 0;
+  padding: 12px 16px;
+  background-color: var(--color-red-transparent);
+  border-radius: var(--radius-small);
+  color: var(--color-red);
+  font-size: 0.9rem;
+}
+
+.authBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-gray-light);
+  min-height: 44px;
+  padding: 60px 10px;
+}
+
+.adminEmail {
+  font-size: 0.85rem;
+  color: var(--color-main);
+  font-weight: bold;
+}
+
+.authBtn {
+  font-size: 0.85rem;
+  color: var(--color-main);
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.authBtn:hover {
+  opacity: 0.75;
+}

@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-24T18:16:42.569Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 246893,
+      "turns": 2,
+      "files": 0,
+      "netLines": 0,
+      "toolCallsTotal": 0,
+      "toolSuccessRate": 0,
+      "totalCostUSD": 0,
+      "cacheReadCostUSD": 0,
+      "pricedSessions": 0
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 1,
+        "priced": 0,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "pavlo_siroshtan@epam.com",
+    "periodStart": "2026-11-24T18:12:30.717Z",
+    "periodEnd": "2026-11-24T18:16:37.610Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "3278811f-fefc-46b2-bf41-d616fb158577",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "/init",
+      "project": "/Users/Pavlo_Siroshtan/Sites/healthy-fox",
+      "branch": "knowledge-base",
+      "startTime": 1795543950717,
+      "durationMs": 246893,
+      "turns": 2,
+      "fileOps": 0,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 0,
+      "filesChanged": 0,
+      "filesWritten": 0,
+      "filesEdited": 0,
+      "toolCallsTotal": 0,
+      "toolCallsSuccess": 0,
+      "toolCallsFailure": 0,
+      "models": [
+        "<synthetic>"
+      ],
+      "languages": [],
+      "tools": [],
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "costUSD": 0,
+      "cacheReadCostUSD": 0,
+      "perModelCost": [],
+      "hadLog": true,
+      "agentSessionFile": "/Users/Pavlo_Siroshtan/.claude/projects/-Users-Pavlo-Siroshtan-Sites-healthy-fox/1db6c1a8-07f0-415a-9d96-12ca3d52801d.jsonl",
+      "dispatches": [
+        {
+          "kind": "command",
+          "name": "init",
+          "start": 1795544010817,
+          "durationMs": 0,
+          "id": "command:ed361406-0a52-4b16-8ee0-674461ae3983:0",
+          "ownerAgentId": "3278811f-fefc-46b2-bf41-d616fb158577",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        },
+        {
+          "kind": "command",
+          "name": "init",
+          "start": 1795544171963,
+          "durationMs": 0,
+          "id": "command:01a56d3c-cac4-41d9-999f-5959b32484d7:0",
+          "ownerAgentId": "3278811f-fefc-46b2-bf41-d616fb158577",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        }
+      ],
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1795544197610,
+      "rootOwnTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [
+        {
+          "name": "init",
+          "totalCalls": 2,
+          "successCount": 2,
+          "failureCount": 0
+        }
+      ],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}

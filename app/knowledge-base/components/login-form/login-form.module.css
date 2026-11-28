@@ -1,0 +1,74 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 45%);
+  backdrop-filter: var(--blur);
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  margin: 16px;
+  padding: 32px;
+  background: var(--background);
+  border-radius: var(--radius-main);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 18%);
+}
+
+.title {
+  margin-bottom: 24px;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.input {
+  padding: 10px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--foreground);
+  background: var(--background);
+  border: var(--border-width-main) solid var(--color-gray);
+  border-radius: var(--radius-main);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--color-main);
+}
+
+.input:disabled {
+  opacity: 0.6;
+}
+
+.error {
+  padding: 10px 14px;
+  background: var(--color-red-transparent);
+  border-radius: var(--radius-small);
+  color: var(--color-red);
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}

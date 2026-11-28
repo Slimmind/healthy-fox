@@ -1,3 +1,4 @@
+import AuthButton from '../auth-button';
 import MainNav from '../main-nav';
 import SiteLogo from '../site-logo';
 
@@ -8,7 +9,7 @@ export const Header = () => {
     <header className={styles.header}>
       <SiteLogo />
       <MainNav />
-      <div>{/* <AuthMenu /> */}</div>
+      <AuthButton />
     </header>
   );
 };

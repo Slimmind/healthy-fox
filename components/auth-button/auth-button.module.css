@@ -1,0 +1,109 @@
+.wrapper {
+  position: relative;
+}
+
+/* Account icon button */
+.iconBtn {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background-color: transparent;
+  border: var(--border-width-main) solid var(--color-white-transparent);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+  overflow: hidden;
+}
+
+.iconBtn:hover,
+.iconBtn[aria-expanded='true'] {
+  background-color: var(--color-white-transparent);
+  border-color: var(--color-white);
+}
+
+/* head */
+.iconBtn::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: calc(50% - 8px);
+  width: 12px;
+  height: 12px;
+  border: var(--border-width-main) solid var(--color-white);
+  border-radius: 50%;
+}
+
+/* shoulders */
+.iconBtn::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: calc(50% - 13px);
+  width: 22px;
+  height: 22px;
+  border: var(--border-width-main) solid var(--color-white);
+  border-radius: 50%;
+}
+
+/* Dropdown */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 200px;
+  padding: 6px 0;
+  background: var(--background);
+  border-radius: var(--radius-main);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 7%),
+    0 10px 20px rgba(0, 0, 0, 12%);
+  z-index: 50;
+}
+
+.adminBadge {
+  padding: 8px 16px 2px;
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: var(--color-main);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.email {
+  padding: 2px 16px 8px;
+  font-size: 0.85rem;
+  color: #888;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-gray-light);
+  margin: 2px 0;
+}
+
+.dropdownItem {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  font-family: inherit;
+  color: var(--foreground);
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.dropdownItem:hover {
+  background-color: var(--color-gray-light);
+}

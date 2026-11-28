@@ -1,0 +1,81 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-gray-light);
+  border-radius: var(--radius-main);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+}
+
+.cardBody {
+  flex: 1;
+  display: block;
+  width: 100%;
+  padding: 20px 20px 12px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.title {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--foreground);
+}
+
+.excerpt {
+  font-size: 0.875rem;
+  color: #666;
+  line-height: 1.5;
+  display: box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.date {
+  font-size: 0.75rem;
+  color: var(--color-gray);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.deleteBtn {
+  padding: 10px 20px;
+  background-color: transparent;
+  border: var(--border-width-main) solid var(--color-red);
+  border-radius: var(--radius-main);
+  color: var(--color-red);
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.deleteBtn:hover,
+.deleteBtn:focus-visible {
+  background-color: var(--color-red);
+  color: var(--color-white);
+}
