@@ -8,6 +8,9 @@
     "max-line-length": 80,
     "declaration-block-no-redundant-longhand-properties": true,
     "property-no-unknown": [true, { "severity": "warning" }],
-    "color-function-notation": "legacy"
+    "color-function-notation": "legacy",
+    "selector-pseudo-class-no-unknown": [true, {
+      "ignorePseudoClasses": ["global", "local"]
+    }]
   }
 }

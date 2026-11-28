@@ -1,0 +1,58 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 60px 10px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.titleInput {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  color: var(--foreground);
+  background: var(--background);
+  border: var(--border-width-main) solid var(--color-gray);
+  border-radius: var(--radius-main);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.titleInput:focus {
+  border-color: var(--color-main);
+}
+
+.titleInput:disabled {
+  opacity: 0.6;
+}
+
+.editorWrap {
+  border-radius: var(--radius-main);
+  overflow: hidden;
+}
+
+.editorPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 480px;
+  background: var(--color-gray-light);
+  border-radius: var(--radius-main);
+  color: var(--color-gray);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
