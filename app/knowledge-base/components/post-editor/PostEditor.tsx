@@ -8,6 +8,7 @@ import { useState } from 'react';
 
 import type { Post } from '@/app/knowledge-base/knowledge-base.types';
 import Button from '@/components/button';
+import { useColorMode } from '@/hooks/use-color-mode';
 
 import styles from './post-editor.module.css';
 
@@ -33,6 +34,7 @@ export default function PostEditor({
 }: Props) {
   const [title, setTitle] = useState(post?.title ?? '');
   const [content, setContent] = useState(post?.content ?? '');
+  const colorMode = useColorMode();
 
   const isEdit = post !== null;
   const canSave = title.trim().length > 0 && !isLoading;
@@ -60,7 +62,7 @@ export default function PostEditor({
         maxLength={200}
       />
 
-      <div className={styles.editorWrap} data-color-mode="light">
+      <div className={styles.editorWrap} data-color-mode={colorMode}>
         <MDEditor
           value={content}
           onChange={(val) => setContent(val ?? '')}

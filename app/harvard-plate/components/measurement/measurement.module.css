@@ -1,8 +1,8 @@
 .measurement {
   grid-area: measurement;
   position: relative;
-  border-radius: var(--radius-main);
-  font-size: 12px;
+  min-height: 160px;
+  font-size: 0.85rem;
   overflow: hidden;
 }
 
@@ -16,7 +16,7 @@
 .measurement__chosen-graph {
   display: flex;
   width: 100%;
-  height: calc(100% - 15px);
+  height: calc(100% - 36px);
   align-items: flex-end;
 }
 
@@ -36,8 +36,10 @@
 }
 
 .measurement__user-graph-item {
-  background-color: var(--color-blue-transparent);
-  backdrop-filter: var(--blur);
+  background-color: var(--glass-inset);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  color: var(--muted);
 }
 
 .measurement__user-graph-item--over {
@@ -46,51 +48,31 @@
 
 .measurement__chosen-graph-item {
   justify-content: center;
-  box-shadow: inset 0 0 0 2px var(--color-blue-transparent);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(22, 41, 30, 25%) 0,
+      rgba(22, 41, 30, 25%) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    var(--leaf);
   border-radius: var(--radius-main) var(--radius-main) 0 0;
-  background: repeating-linear-gradient(
-    45deg,
-    var(--color-blue-transparent) 0,
-    var(--color-blue-transparent) 2px,
-    transparent 2px,
-    transparent 4px
-  );
-  background-color: var(--color-blue-transparent);
+  color: var(--on-macro);
   transition: height 0.3s;
 }
 
-.measurement__chosen-graph-item:first-of-type {
-  border-radius: var(--radius-main) var(--radius-main) 0 var(--radius-main);
-}
-
-.measurement__chosen-graph-item:last-of-type {
-  border-radius: var(--radius-main) var(--radius-main) var(--radius-main) 0;
-}
-
 .measurement__chosen-graph-item--over {
-  background: var(--color-red-transparent)
+  background:
     repeating-linear-gradient(
       45deg,
-      var(--color-red-transparent) 0,
-      var(--color-red-transparent) 2px,
+      rgba(255, 255, 255, 30%) 0,
+      rgba(255, 255, 255, 30%) 2px,
       transparent 2px,
-      transparent 4px
-    );
-  box-shadow: inset 0 0 0 2px var(--color-red-transparent);
-  color: var(--color-red);
-}
-
-.measurement__chosen-graph-item--enough {
-  background: var(--color-green-transparent)
-    repeating-linear-gradient(
-      45deg,
-      var(--color-green-transparent) 0,
-      var(--color-green-transparent) 2px,
-      transparent 2px,
-      transparent 4px
-    );
-  box-shadow: inset 0 0 0 2px var(--color-green-transparent);
-  color: var(--color-green);
+      transparent 6px
+    ),
+    var(--color-red);
+  color: #fff;
 }
 
 .measurement__graph-titles {
@@ -101,28 +83,39 @@
 
 .measurement__graph-titles-item {
   margin-bottom: 4px;
+  padding: 4px 2px;
   border: 2px solid;
-  border-radius: var(--radius-main);
-  color: var(--color-white);
+  border-radius: 999px;
+  color: var(--on-macro);
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
 .measurement__graph-titles-item--calories {
-  border-color: var(--color-red);
-  color: var(--color-red);
+  background-color: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .measurement__graph-titles-item--proteins {
-  border-color: var(--color-blue);
-  background-color: var(--color-blue);
+  background-color: var(--macro-proteins);
+  border-color: var(--macro-proteins);
 }
 
 .measurement__graph-titles-item--fats {
-  border-color: var(--color-violet);
-  background-color: var(--color-violet);
+  background-color: var(--macro-fats);
+  border-color: var(--macro-fats);
 }
 
 .measurement__graph-titles-item--carbohydrates {
-  border-color: var(--color-orange);
-  background-color: var(--color-orange);
+  background-color: var(--macro-carbohydrates);
+  border-color: var(--macro-carbohydrates);
+}
+
+@media (max-width: 480px) {
+  .measurement__graph-titles-item {
+    font-size: 0.7rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }

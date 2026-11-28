@@ -1,0 +1,282 @@
+{
+  "meta": {
+    "generatedAt": "2026-11-28T14:53:04.294Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 76464,
+      "turns": 10,
+      "files": 10,
+      "netLines": 92,
+      "toolCallsTotal": 17,
+      "toolSuccessRate": 94.1,
+      "totalCostUSD": 0.70277229,
+      "cacheReadCostUSD": 0.10139679000000001,
+      "pricedSessions": 1
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 1,
+        "priced": 1,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "pavlo_siroshtan@epam.com",
+    "periodStart": "2026-11-28T14:51:44.919Z",
+    "periodEnd": "2026-11-28T14:53:01.383Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "11db673f-17cf-4e80-aec1-c7a17a63d4e4",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "/init",
+      "project": "/Users/Pavlo_Siroshtan/Sites/healthy-fox",
+      "branch": "master",
+      "startTime": 1795877504919,
+      "durationMs": 76464,
+      "turns": 10,
+      "fileOps": 10,
+      "linesAdded": 92,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 92,
+      "filesChanged": 1,
+      "filesWritten": 1,
+      "filesEdited": 0,
+      "toolCallsTotal": 17,
+      "toolCallsSuccess": 16,
+      "toolCallsFailure": 1,
+      "models": [
+        "claude-sonnet-4-6"
+      ],
+      "languages": [
+        "markdown",
+        "json",
+        "typescript"
+      ],
+      "tools": [
+        {
+          "toolName": "Read",
+          "totalCalls": 10,
+          "successCount": 9,
+          "failureCount": 1,
+          "successRate": 90
+        },
+        {
+          "toolName": "Bash",
+          "totalCalls": 6,
+          "successCount": 6,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Write",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0,
+          "successRate": 100
+        }
+      ],
+      "tokens": {
+        "input": 12,
+        "output": 2887,
+        "cacheRead": 307263,
+        "cacheCreation": 83894,
+        "cacheCreation1h": 83894,
+        "total": 394056
+      },
+      "costUSD": 0.70277229,
+      "cacheReadCostUSD": 0.10139679000000001,
+      "perModelCost": [
+        {
+          "model": "claude-sonnet-4-6",
+          "tokens": {
+            "input": 12,
+            "output": 2887,
+            "cacheRead": 307263,
+            "cacheCreation": 83894,
+            "cacheCreation1h": 83894,
+            "total": 394056
+          },
+          "costUSD": 0.70277229,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "/Users/Pavlo_Siroshtan/.claude/projects/-Users-Pavlo-Siroshtan-Sites-healthy-fox/ee9f0961-521e-4ad4-94c7-24ebeb7f6fe7.jsonl",
+      "costSeries": [
+        {
+          "t": 1795877511376,
+          "cost": 0.2140941,
+          "tokens": 32062
+        },
+        {
+          "t": 1795877514317,
+          "cost": 0.23918301,
+          "tokens": 65887
+        },
+        {
+          "t": 1795877516617,
+          "cost": 0.27635256,
+          "tokens": 103237
+        },
+        {
+          "t": 1795877518087,
+          "cost": 0.29689638,
+          "tokens": 141423
+        },
+        {
+          "t": 1795877520379,
+          "cost": 0.5635198800000001,
+          "tokens": 181452
+        },
+        {
+          "t": 1795877521906,
+          "cost": 0.5940105600000001,
+          "tokens": 221998
+        },
+        {
+          "t": 1795877523585,
+          "cost": 0.61744584,
+          "tokens": 263641
+        },
+        {
+          "t": 1795877525150,
+          "cost": 0.63694752,
+          "tokens": 305745
+        },
+        {
+          "t": 1795877541475,
+          "cost": 0.6774791099999999,
+          "tokens": 349804
+        },
+        {
+          "t": 1795877573393,
+          "cost": 0.70277229,
+          "tokens": 394056
+        }
+      ],
+      "dispatches": [
+        {
+          "kind": "command",
+          "name": "init",
+          "start": 1795877507953,
+          "durationMs": 0,
+          "id": "command:70df4e07-d0f5-4d2a-8b17-573e17c1d4ba:0",
+          "ownerAgentId": "11db673f-17cf-4e80-aec1-c7a17a63d4e4",
+          "relationshipStatus": "root",
+          "elapsedMs": 0,
+          "status": "completed",
+          "attributionStatus": "unavailable",
+          "attributionScope": "owner-window"
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0.6388839000000001,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1795877581383,
+      "rootOwnTokens": {
+        "input": 12,
+        "output": 2887,
+        "cacheRead": 307263,
+        "cacheCreation": 83894,
+        "cacheCreation1h": 83894,
+        "total": 394056
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1795877511376,
+          "model": "claude-sonnet-4-6",
+          "costUSD": 0.2140941,
+          "tokens": 32062
+        },
+        {
+          "t": 1795877514317,
+          "model": "claude-sonnet-4-6",
+          "costUSD": 0.02508891,
+          "tokens": 33825
+        },
+        {
+          "t": 1795877516617,
+          "model": "claude-sonnet-4-6",
+          "costUSD": 0.03716955,
+          "tokens": 37350
+        },
+        {
+          "t": 1795877518087,
+          "model": "claude-sonnet-4-6",
+          "costUSD": 0.02054382,
+          "tokens": 38186
+        },
+        {
+          "t": 1795877520379,
+          "model": "claude-sonnet-4-6",
+          "costUSD": 0.2666235,
+          "tokens": 40029
+        },
+        {
+          "t": 1795877521906,
+          "model": "claude-sonnet-4-6",
+          "costUSD": 0.03049068,
+          "tokens": 40546
+        },
+        {
+          "t": 1795877523585,
+          "model": "claude-sonnet-4-6",
+          "costUSD": 0.02343528,
+          "tokens": 41643
+        },
+        {
+          "t": 1795877525150,
+          "model": "claude-sonnet-4-6",
+          "costUSD": 0.01950168,
+          "tokens": 42104
+        },
+        {
+          "t": 1795877541475,
+          "model": "claude-sonnet-4-6",
+          "costUSD": 0.04053159,
+          "tokens": 44059
+        },
+        {
+          "t": 1795877573393,
+          "model": "claude-sonnet-4-6",
+          "costUSD": 0.02529318,
+          "tokens": 44252
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [
+        {
+          "name": "init",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0
+        }
+      ],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}

@@ -12,6 +12,10 @@ import prettierConfig from 'eslint-config-prettier';
 
 export default [
   {
+    // Global ignores: files outside tsconfig (plain browser scripts, static assets)
+    ignores: ['public/**', 'design-proposal/**', 'next-env.d.ts'],
+  },
+  {
     ignores: ['.next/**', 'node_modules', 'dist', 'build', 'lint-staged.config.js'],
     files: ['**/*.{js,jsx,ts,tsx}'],
     languageOptions: {

@@ -1,0 +1,142 @@
+.banner {
+  max-width: 62ch;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-inner);
+  color: var(--muted);
+}
+
+.banner strong {
+  color: var(--ink);
+}
+
+.link {
+  color: var(--fox-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(16px, 3vw, 24px);
+}
+
+.filter {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.filter:hover {
+  border-color: var(--fox);
+}
+
+.filter[aria-pressed='true'] {
+  background-color: var(--panel);
+  border-color: var(--panel-border);
+  color: var(--on-panel);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(20px, 3vw, 28px);
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-card);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.meta span {
+  padding: 3px 10px;
+  background-color: var(--glass-inset);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.summary {
+  color: var(--muted);
+}
+
+.match {
+  padding: 8px 14px;
+  background-color: var(--fox-soft);
+  border-radius: var(--radius-inner);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.details {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.summaryToggle {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fox-text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.subheading {
+  margin: 12px 0 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.ingredients,
+.steps {
+  padding-left: 22px;
+}
+
+.ingredients {
+  list-style: disc;
+}
+
+.steps {
+  list-style: decimal;
+}
+
+.ingredients li,
+.steps li {
+  margin-bottom: 4px;
+}

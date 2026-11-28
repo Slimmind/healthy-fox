@@ -6,6 +6,13 @@ export const MealTimesTitle = {
   [MealTime.Dinner]: 'Ужин',
 };
 
+export const MeasurementTitle = {
+  calories: 'Ккал',
+  proteins: 'Белки',
+  fats: 'Жиры',
+  carbohydrates: 'Углеводы',
+};
+
 export const initialMealSummary = {
   calories: 0,
   proteins: 0,

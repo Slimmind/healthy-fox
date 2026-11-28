@@ -1,54 +1,35 @@
 .nav-link {
-  position: relative;
-  padding: 10px;
-  border-radius: 40px;
+  display: block;
+  padding: 14px 16px;
+  border-radius: var(--radius-inner);
   color: inherit;
-  font-size: 20px;
-  transition: box-shadow 0.5s;
+  font-weight: 500;
+  transition: background-color 0.15s;
+}
+
+.nav-link:hover {
+  background-color: var(--glass-inset);
 }
 
 .nav-link--active {
-  background-color: var(--color-white-transparent);
-  box-shadow: inset 0 0 5px 0 var(--color-white);
-  color: var(--color-white);
+  color: var(--fox-text);
+  font-weight: 600;
 }
 
-.nav-link--active::before,
-.nav-link--active::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-  opacity: 0.3;
-  z-index: -1;
-}
-
-@media (min-width: 1024px) {
+@media (min-width: 960px) {
   .nav-link {
-    font-size: 16px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 0.97rem;
+    white-space: nowrap;
   }
 
-  .nav-link--active::before {
-    background: linear-gradient(45deg, var(--color-white), var(--color-main));
-    animation: shadow 10s ease-in-out infinite;
+  .nav-link--active {
+    background-color: var(--panel);
+    color: var(--on-panel);
   }
 
-  .nav-link--active::after {
-    background: linear-gradient(45deg, var(--color-main), var(--color-white));
-    animation: shadow 6s ease-in-out infinite;
-  }
-
-  @keyframes shadow {
-    0% {
-      opacity: 0.3;
-    }
-
-    66% {
-      opacity: 1;
-    }
-
-    99% {
-      opacity: 0.3;
-    }
+  .nav-link--active:hover {
+    background-color: var(--panel);
   }
 }

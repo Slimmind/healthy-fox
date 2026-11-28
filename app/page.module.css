@@ -1,80 +1,263 @@
 .page {
-  --gray-rgb: 0, 0, 0;
-  --gray-alpha-200: rgba(var(--gray-rgb), 0.08);
-  --gray-alpha-100: rgba(var(--gray-rgb), 0.05);
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
+  width: min(100% - 2 * var(--page-pad), var(--page-max));
+  margin-inline: auto;
+  padding-bottom: calc(var(--footer-height) + 32px);
 }
 
-@media (prefers-color-scheme: dark) {
-  .page {
-    --gray-rgb: 255, 255, 255;
-    --gray-alpha-200: rgba(var(--gray-rgb), 0.145);
-    --gray-alpha-100: rgba(var(--gray-rgb), 0.06);
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
+/* ───────── Hero ───────── */
+.hero {
+  /* room for the fox's head above the panel */
+  padding-top: calc(var(--header-height) + clamp(56px, 9vw, 96px));
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 0 clamp(24px, 5vw, 64px) clamp(24px, 5vw, 64px);
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  color: var(--on-panel);
+  isolation: isolate;
+}
+
+.panel-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.panel-bg::before {
+  content: '';
+  position: absolute;
+  right: -14%;
+  bottom: -22%;
+  width: min(90vw, 560px);
+  aspect-ratio: 1;
+  background-color: var(--panel-soft);
+  border-radius: 50%;
+  filter: blur(36px);
+}
+
+.fox {
+  width: clamp(150px, 42vw, 230px);
+  margin: calc(-1 * clamp(56px, 12vw, 88px)) 0 8px auto;
+  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.fox img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 25%));
+}
+
+.wordmark {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 14.5vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.wordmark span {
+  display: block;
+}
+
+.lead {
+  max-width: 34ch;
+  margin-top: 20px;
+  color: var(--on-panel-muted);
+  font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    transform 0.15s,
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-fox {
+  background-color: var(--fox-glass);
+  color: #16291e;
+}
+
+.btn-fox:hover {
+  background-color: var(--fox-hover);
+}
+
+.btn-line {
+  border: 1px solid var(--line);
+  color: var(--on-panel);
+}
+
+.btn-line:hover {
+  border-color: var(--ink);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(-3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.main ol {
-  font-family: var(--font-geist-mono);
-  padding-left: 0;
-  margin: 0;
-  font-size: 14px;
-  line-height: 24px;
-  letter-spacing: -0.01em;
-  list-style-position: inside;
+@media (min-width: 820px) {
+  .panel {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-items: end;
+    padding-block: clamp(40px, 5vw, 72px);
+  }
+
+  .copy {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .fox {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(100%, 420px);
+    margin: calc(-1 * clamp(110px, 12vw, 170px)) 0 -24px auto;
+  }
+
+  .wordmark {
+    font-size: clamp(3.4rem, 8.2vw, 7rem);
+  }
 }
 
-.main li:not(:last-of-type) {
-  margin-bottom: 8px;
+/* ───────── Tools ───────── */
+.tools {
+  padding-top: clamp(48px, 8vw, 96px);
 }
 
-.main code {
-  font-family: inherit;
-  background: var(--gray-alpha-100);
-  padding: 2px 4px;
-  border-radius: 4px;
+.title {
+  max-width: 18ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.sub {
+  max-width: 46ch;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(12px, 2vw, 20px);
+  margin-top: clamp(24px, 4vw, 40px);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 3vw, 32px);
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-card);
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--fox-text);
   font-weight: 600;
 }
 
-a.primary {
-  background: var(--foreground);
-  color: var(--background);
-  gap: 8px;
+.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-a.secondary {
-  border-color: var(--gray-alpha-200);
-  min-width: 158px;
+.c-recipes {
+  background-color: var(--fox-wash);
+  border-color: var(--fox-wash-border);
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
+.c-kb {
+  background-color: var(--panel);
+  border-color: var(--panel-border);
+}
+
+@media (min-width: 720px) {
+  .bento {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-
-  .footer a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .c-plate {
+    grid-column: 1 / -1;
   }
 }
 
-@media (max-width: 600px) {
-  a.secondary {
-    min-width: auto;
+@media (min-width: 1000px) {
+  .bento {
+    grid-template-columns: repeat(6, 1fr);
   }
 
-  .footer {
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
+  .c-plate {
+    grid-column: 1 / span 3;
+    grid-row: 1 / span 2;
+  }
+
+  .c-water,
+  .c-diary {
+    grid-column: 4 / span 3;
+  }
+
+  .c-recipes,
+  .c-kb {
+    grid-column: span 3;
   }
 }

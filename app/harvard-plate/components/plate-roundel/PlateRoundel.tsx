@@ -32,7 +32,7 @@ export const PlateRoundel = memo(({ onFilter }: PlateRoundelProps) => {
             <span
               className={styles['plate__roundel-section-content-description']}
             >
-              Vegetables and fruits
+              Овощи и фрукты
             </span>
           </div>
         </div>
@@ -53,7 +53,7 @@ export const PlateRoundel = memo(({ onFilter }: PlateRoundelProps) => {
             <span
               className={styles['plate__roundel-section-content-description']}
             >
-              Protein
+              Белок
             </span>
           </div>
         </div>
@@ -72,7 +72,7 @@ export const PlateRoundel = memo(({ onFilter }: PlateRoundelProps) => {
             <span
               className={styles['plate__roundel-section-content-description']}
             >
-              Carbohydrates
+              Углеводы
             </span>
           </div>
         </div>
@@ -89,7 +89,7 @@ export const PlateRoundel = memo(({ onFilter }: PlateRoundelProps) => {
         >
           <FatsIcon />
           <strong className={styles['plate__roundel-section-content-value']}>
-            Fats
+            Жиры
           </strong>
         </div>
       </div>

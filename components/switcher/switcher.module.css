@@ -3,7 +3,14 @@
   display: flex;
   flex-wrap: nowrap;
   width: 100%;
-  backdrop-filter: var(--blur);
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 4px;
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  border-radius: 999px;
 }
 
 .switcher__item {
@@ -11,23 +18,21 @@
 }
 
 .switcher__item button {
-  border-radius: 0;
-  transition:
-    background-color 0.3s,
-    border-color 1s,
-    color 0.3s;
+  border-color: transparent;
+  color: var(--ink);
 }
 
-.switcher__item:first-of-type button {
-  border-radius: var(--radius-main) 0 0 var(--radius-main);
-  border-right-width: 0;
+.switcher__item button:hover,
+.switcher__item button:focus-visible {
+  background-color: var(--glass-inset);
+  border-color: transparent;
+  color: var(--ink);
 }
 
-.switcher__item:last-of-type button {
-  border-radius: 0 var(--radius-main) var(--radius-main) 0;
-  border-left-width: 0;
-}
-
-.switcher:hover .switcher__item button {
-  border-color: var(--color-main);
+.switcher__item button[aria-pressed='true'],
+.switcher__item button[aria-pressed='true']:hover,
+.switcher__item button[aria-pressed='true']:focus-visible {
+  background-color: var(--panel);
+  border-color: var(--panel-border);
+  color: var(--on-panel);
 }

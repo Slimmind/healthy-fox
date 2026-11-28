@@ -1,0 +1,81 @@
+.box {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+.svg {
+  width: min(100%, 300px);
+  margin-inline: auto;
+}
+
+.svg path {
+  stroke: var(--card);
+  stroke-width: 6;
+  cursor: pointer;
+  transition: transform 0.25s;
+  transform-origin: 120px 120px;
+}
+
+.svg path.on {
+  transform: scale(1.045);
+}
+
+.rim {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+}
+
+.list button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-inner);
+  font-weight: 600;
+  text-align: left;
+}
+
+.list button:hover {
+  background-color: var(--glass-inset);
+}
+
+.list button[aria-pressed='true'] {
+  background-color: var(--glass-inset);
+  border-color: var(--ink);
+}
+
+.list i {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+}
+
+.list em {
+  margin-left: auto;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.note {
+  min-height: 4.6em;
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+@media (min-width: 560px) and (max-width: 719px), (min-width: 1280px) {
+  .box {
+    grid-template-columns: 300px 1fr;
+  }
+}

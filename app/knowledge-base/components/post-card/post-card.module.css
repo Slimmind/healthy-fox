@@ -1,41 +1,53 @@
 .card {
   display: flex;
   flex-direction: column;
-  background: var(--color-gray-light);
-  border-radius: var(--radius-main);
+  height: 100%;
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  border-radius: var(--radius-card);
   overflow: hidden;
-  transition: box-shadow 0.2s;
+  transition: border-color 0.15s;
 }
 
-.card:hover {
-  box-shadow: var(--shadow);
+.card:hover,
+.card:focus-within {
+  border-color: var(--fox);
 }
 
 .cardBody {
-  flex: 1;
   display: block;
+  flex: 1;
   width: 100%;
-  padding: 20px 20px 12px;
-  text-align: left;
+  padding: 22px 22px 12px;
   background: transparent;
   border: 0;
+  color: inherit;
   cursor: pointer;
-  font-size: inherit;
   font-family: inherit;
+  font-size: inherit;
+  font-weight: normal;
+  text-align: left;
 }
 
 .title {
   margin-bottom: 8px;
+  font-family: var(--font-post);
   font-size: 1.1rem;
-  font-weight: bold;
-  color: var(--foreground);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .excerpt {
-  font-size: 0.875rem;
-  color: #666;
+  /* stylelint-disable-next-line value-no-vendor-prefix */
+  display: -webkit-box;
+  color: var(--muted);
+  font-family: var(--font-post);
+  font-size: 0.95rem;
   line-height: 1.5;
-  display: box;
+  line-clamp: 3;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -43,16 +55,16 @@
 
 .footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 20px 16px;
-  flex-wrap: wrap;
   gap: 8px;
+  padding: 10px 22px 18px;
 }
 
 .date {
-  font-size: 0.75rem;
-  color: var(--color-gray);
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .actions {
@@ -61,21 +73,21 @@
 }
 
 .deleteBtn {
+  min-height: 44px;
   padding: 10px 20px;
   background-color: transparent;
-  border: var(--border-width-main) solid var(--color-red);
-  border-radius: var(--radius-main);
-  color: var(--color-red);
+  border: var(--border-width-main) solid var(--danger);
+  border-radius: 999px;
+  color: var(--danger);
   font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
+  font-weight: 600;
   transition:
-    background-color 0.2s,
-    color 0.2s;
+    background-color 0.15s,
+    color 0.15s;
 }
 
 .deleteBtn:hover,
 .deleteBtn:focus-visible {
-  background-color: var(--color-red);
-  color: var(--color-white);
+  background-color: var(--danger);
+  color: var(--bg);
 }

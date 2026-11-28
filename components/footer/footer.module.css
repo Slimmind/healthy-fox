@@ -3,14 +3,33 @@
   bottom: 0;
   left: 0;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
+  gap: 12px;
   width: 100%;
-  height: 50px;
-  padding: 10px;
-  background-color: var(--color-main-transparent-weak);
-  backdrop-filter: var(--blur);
-  border-top: 1px solid var(--color-main-transparent);
-  color: var(--color-white-transparent);
-  font-size: 12px;
+  height: var(--footer-height);
+  padding: 0 var(--page-pad);
+  background-color: var(--bg);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  z-index: 10;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .footer {
+    background-color: var(--glass);
+    backdrop-filter: var(--glass-blur);
+  }
+}
+
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer__logo {
+  width: 18px;
+  height: auto;
 }

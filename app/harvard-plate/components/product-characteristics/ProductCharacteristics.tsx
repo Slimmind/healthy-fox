@@ -26,7 +26,7 @@ export const ProductCharacteristics = memo(
             </h4>
             <p className={styles['product-characteristics__item']}>
               <strong>Калорийность:</strong> {updatedProduct.calories} ккал на
-              порцию в<strong>{updatedProduct.portionSize}</strong> грамм
+              порцию в <strong>{updatedProduct.portionSize}</strong> грамм
             </p>
             <p className={styles['product-characteristics__item']}>
               <strong>Белки:</strong> {updatedProduct.proteins.toFixed(1)} г.
@@ -35,7 +35,7 @@ export const ProductCharacteristics = memo(
               <strong>Жиры:</strong> {updatedProduct.fats.toFixed(1)} г.
             </p>
             <p className={styles['product-characteristics__item']}>
-              <strong>Углеводы:</strong>
+              <strong>Углеводы:</strong>{' '}
               {updatedProduct.carbohydrates.toFixed(1)} г.
             </p>
             <div className={styles['product-characteristics__column']}>

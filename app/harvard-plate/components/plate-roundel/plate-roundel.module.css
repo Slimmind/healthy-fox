@@ -1,69 +1,62 @@
 .plate__roundel {
   position: relative;
   display: flex;
-  gap: 10px;
+  flex-shrink: 0;
+  gap: 8px;
   width: 100%;
-  max-width: 60vh;
+  max-width: min(100%, 60vh);
   aspect-ratio: 1/1;
   margin-inline: auto;
-  border: 10px solid var(--color-white);
-  box-shadow: 0 0 0 4px var(--color-main-transparent);
+  background-color: var(--glass-strong);
+  border: 8px solid var(--glass-strong);
+  box-shadow: var(--glass-shadow);
   border-radius: 50%;
   overflow: hidden;
-  flex-shrink: 0;
-}
-
-.plate__roundel::before {
-  content: '';
-  position: absolute;
-  background-color: var(--color-white);
-  top: 0;
-  left: calc(50% - 5px);
-  width: 10px;
-  height: 100%;
 }
 
 .plate__roundel-section-wrap {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  width: calc(50% - 5px);
+  gap: 8px;
+  width: calc(50% - 4px);
 }
 
 .plate__roundel-section {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  transition: opacity 0.3s;
+  color: var(--on-macro);
   cursor: pointer;
-  backdrop-filter: var(--blur);
+  transition: filter 0.2s;
+}
+
+.plate__roundel-section:hover {
+  filter: brightness(1.08);
 }
 
 .plate__roundel-section svg {
-  opacity: 0.7;
-  transition:
-    opacity 0.3s,
-    transform 0.3s;
+  width: clamp(24px, 7vw, 40px);
+  height: auto;
+  transition: transform 0.2s;
 }
 
 .plate__roundel-section:hover svg {
-  opacity: 1;
-  transform: scale(1.2);
+  transform: scale(1.15);
 }
 
 .plate__roundel-section--vegetables {
   height: 100%;
-  background-color: var(--color-green-transparent);
+  background-color: var(--macro-fiber);
 }
 
 .plate__roundel-section--proteins {
-  height: calc(50% - 5px);
-  background-color: var(--color-blue-transparent);
+  height: calc(50% - 4px);
+  background-color: var(--macro-proteins);
 }
 
 .plate__roundel-section--carbohydrates {
-  height: calc(50% - 5px);
-  background-color: var(--color-orange-transparent);
+  height: calc(50% - 4px);
+  background-color: var(--macro-carbohydrates);
 }
 
 .plate__roundel-section--fats {
@@ -72,25 +65,15 @@
   left: 33%;
   width: 34%;
   aspect-ratio: 1/1;
-  background-color: var(--color-violet);
-  border: 10px solid var(--color-white);
+  background-color: var(--macro-fats);
+  border: 8px solid var(--glass-strong);
   border-radius: 50%;
 }
 
-.plate__roundel-section--fats::before {
-  content: '';
-  position: absolute;
-  top: calc(50% - 5px);
-  left: 100%;
-  width: 30vh;
-  height: 10px;
-  background-color: var(--color-white);
-}
-
 .plate__roundel-section-content {
-  padding: 0 50px 0 0;
-  color: var(--color-white);
-  font-size: 12px;
+  padding: 0 clamp(8px, 12%, 40px) 0 0;
+  font-size: clamp(10px, 2.6vw, 13px);
+  font-weight: 500;
   text-align: center;
 }
 
@@ -100,7 +83,9 @@
 }
 
 .plate__roundel-section-content-value {
-  font-size: 24px;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 4vw, 24px);
+  font-weight: 700;
 }
 
 .plate__roundel-section--fats .plate__roundel-section-content {

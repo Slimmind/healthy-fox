@@ -1,3 +1,12 @@
-export default function HealthyRecipes() {
-  return <h1>Здоровые рецепты</h1>;
+import type { Metadata } from 'next';
+
+import HealthyRecipes from './components/healthy-recipes';
+
+export const metadata: Metadata = {
+  title: 'Здоровые рецепты',
+  description: 'Простые рецепты по правилу тарелки Гарварда.',
+};
+
+export default function HealthyRecipesPage() {
+  return <HealthyRecipes />;
 }

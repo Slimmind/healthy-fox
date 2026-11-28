@@ -1,5 +1,6 @@
 'use client';
 
+import { MeasurementTitle } from '../../harvard-plate.constants';
 import { MeasurementDataType } from '../../harvard-plate.types';
 
 import styles from './measurement.module.css';
@@ -60,7 +61,7 @@ export const Measurement = ({ userValues, chosenValues }: MeasurementProps) => {
               ${styles['measurement__graph-titles-item' + '--' + title]}
             `}
           >
-            {title}
+            {MeasurementTitle[title as keyof MeasurementDataType] ?? title}
           </li>
         ))}
       </ul>

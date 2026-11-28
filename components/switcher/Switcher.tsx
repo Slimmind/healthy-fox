@@ -1,4 +1,6 @@
-import { memo } from 'react';
+'use client';
+
+import { memo, useState } from 'react';
 
 import { SwitcherConfigType } from '@/types/switcher';
 
@@ -11,7 +13,9 @@ type SwitcherProps = {
 };
 
 export const Switcher = memo(({ config }: SwitcherProps) => {
+  const [activeValue, setActiveValue] = useState<string | null>(null);
   const itemWidth = `${100 / config.length}%`;
+
   return (
     <ul className={styles.switcher}>
       {config.map((item) => (
@@ -22,7 +26,9 @@ export const Switcher = memo(({ config }: SwitcherProps) => {
         >
           <Button
             mod={['wide', 'secondary']}
+            aria-pressed={activeValue === item.value}
             onClick={() => {
+              setActiveValue(item.value);
               item.switchHandler(item.value);
             }}
           >

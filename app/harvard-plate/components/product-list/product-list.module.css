@@ -3,11 +3,14 @@
   height: calc(60% - 10px);
   margin-bottom: 10px;
   padding-bottom: 25px;
-  border-bottom: 1px solid var(--color-gray-light);
+  border-bottom: 1px solid var(--line);
 }
 
 .product-list__title {
   margin-bottom: 10px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
 }
 
 .product-list__list {
@@ -24,7 +27,8 @@
   position: absolute;
   top: 5px;
   right: 0;
-  font-size: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 
 .product-list--empty::before {
@@ -49,29 +53,13 @@
 }
 
 .product-list__skeleton::before {
-  background-color: var(--color-main-transparent);
+  background-color: var(--bg);
   box-shadow:
-    0 70px 0 1px var(--color-main-transparent),
-    0 140px 0 1px var(--color-main-transparent),
-    0 210px 0 1px var(--color-main-transparent),
-    0 280px 0 1px var(--color-main-transparent),
-    0 350px 0 1px var(--color-main-transparent),
-    0 420px 0 1px var(--color-main-transparent),
-    0 490px 0 1px var(--color-main-transparent);
-}
-
-.product-list__skeleton::after {
-  background-color: var(--color-white-transparent);
-
-  /* animation: moving 1s linear infinite; */
-}
-
-@keyframes moving {
-  0% {
-    transform: translateY(0);
-  }
-
-  100% {
-    transform: translateY(50vh);
-  }
+    0 70px 0 1px var(--bg),
+    0 140px 0 1px var(--bg),
+    0 210px 0 1px var(--bg),
+    0 280px 0 1px var(--bg),
+    0 350px 0 1px var(--bg),
+    0 420px 0 1px var(--bg),
+    0 490px 0 1px var(--bg);
 }

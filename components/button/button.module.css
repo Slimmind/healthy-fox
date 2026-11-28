@@ -1,40 +1,53 @@
 .button {
-  padding: 10px 20px;
-  background-color: var(--color-main);
+  min-height: 44px;
+  padding: 10px 22px;
+  background-color: var(--fox);
   border-width: var(--border-width-main);
   border-style: solid;
-  border-color: var(--color-main);
-  border-radius: var(--radius-main);
-  color: var(--color-white);
+  border-color: var(--fox);
+  border-radius: 999px;
+  color: #16291e;
+  font-weight: 700;
   transition:
-    box-shadow 0.3s,
-    background-color 0.3s,
-    color 0.3s;
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--fox-hover);
+  border-color: var(--fox-hover);
 }
 
 .button--bordered {
-  background-color: var(--color-white);
-  border-color: var(--color-main);
-  color: var(--color-main);
+  background-color: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
 .button--bordered:hover,
 .button--bordered:focus-visible {
-  box-shadow: var(--shadow);
-  background-color: var(--color-main);
-  color: var(--color-white);
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
 .button--icon {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   background-color: transparent;
   border: 0;
   border-radius: 50%;
-  box-shadow: none;
+  color: inherit;
   overflow: hidden;
+}
+
+.button--icon:hover,
+.button--icon:focus-visible {
+  background-color: var(--glass-inset);
 }
 
 .button::before,
@@ -52,7 +65,7 @@
   right: 2px;
   width: 28px;
   height: 28px;
-  border: var(--border-width-main) solid var(--color-main);
+  border: var(--border-width-main) solid currentcolor;
   border-radius: 50%;
 }
 
@@ -61,7 +74,7 @@
   left: 4px;
   width: 14px;
   height: var(--border-width-main);
-  background-color: var(--color-main);
+  background-color: currentcolor;
   border-radius: 2px 0 0 2px;
   transform: rotate(-45deg);
 }
@@ -71,11 +84,11 @@
   left: 5px;
   width: 30px;
   height: var(--border-width-main);
-  background-color: var(--color-white);
+  background-color: currentcolor;
   border-radius: 2px;
   box-shadow:
-    0 12px 0 0 var(--color-white),
-    0 24px 0 0 var(--color-white);
+    0 12px 0 0 currentcolor,
+    0 24px 0 0 currentcolor;
 }
 
 .button--add::before,
@@ -86,7 +99,7 @@
   left: calc(50% - 18px);
   width: 36px;
   height: var(--border-width-main);
-  background-color: var(--color-main);
+  background-color: currentcolor;
   border-radius: 2px;
 }
 
@@ -107,7 +120,7 @@
   left: calc(50% - 10px);
   width: 20px;
   height: 20px;
-  border: var(--border-width-main) solid var(--color-main);
+  border: var(--border-width-main) solid currentcolor;
   border-radius: 50%;
 }
 
@@ -116,7 +129,7 @@
   left: calc(50% - 20px);
   width: 40px;
   height: 40px;
-  border: var(--border-width-main) solid var(--color-main);
+  border: var(--border-width-main) solid currentcolor;
   border-radius: 50%;
 }
 
@@ -125,7 +138,6 @@
   width: 100%;
   max-width: 480px;
   margin-inline: auto;
-  backdrop-filter: var(--blur);
   text-align: center;
 }
 
@@ -136,19 +148,16 @@
 }
 
 .button--secondary {
-  background-color: var(--color-main-transparent-weak);
-  border-color: var(--color-main-transparent);
-  color: var(--color-main);
-  transition:
-    box-shadow 0.3s,
-    background-color 0.3s,
-    color 0.3s;
+  background-color: transparent;
+  border-color: var(--line);
+  color: var(--ink);
 }
 
 .button--secondary:hover,
 .button--secondary:focus-visible {
-  background-color: var(--color-main);
-  color: var(--color-white);
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
 }
 
 .button--arrow-left::before,
@@ -159,8 +168,8 @@
   left: 50%;
   width: 20px;
   height: 20px;
-  border-left: var(--border-width-main) solid var(--color-main);
-  border-bottom: var(--border-width-main) solid var(--color-main);
+  border-left: var(--border-width-main) solid currentcolor;
+  border-bottom: var(--border-width-main) solid currentcolor;
   border-radius: 2px;
 }
 

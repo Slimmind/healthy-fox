@@ -2,28 +2,19 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 60px;
+  min-height: 56px;
   padding: 10px 10px 10px 32px;
-  background-color: var(--color-white-transparent);
-  border-radius: var(--radius-small);
+  background-color: var(--glass-inset);
+  border: 2px solid transparent;
+  border-radius: var(--radius-inner);
   cursor: pointer;
-  font-size: 14px;
-  transition: background-color 0.3s;
-}
-
-.product-list__item:first-of-type {
-  border-radius: var(--radius-main) var(--radius-main) var(--radius-small)
-    var(--radius-small);
-}
-
-.product-list__item:last-of-type {
-  border-radius: var(--radius-small) var(--radius-small) var(--radius-main)
-    var(--radius-main);
+  font-size: 0.95rem;
+  transition: border-color 0.15s;
 }
 
 .product-list__item:hover,
 .product-list__item:focus-visible {
-  background-color: var(--color-white);
+  border-color: var(--fox);
 }
 
 .product-list__markers {
@@ -41,21 +32,21 @@
 .product-list__marker {
   width: 14px;
   height: 14px;
-  border-radius: 8px;
+  border-radius: 50%;
 }
 
 .product-list__marker--proteins {
-  background-color: var(--color-blue);
+  background-color: var(--macro-proteins);
 }
 
 .product-list__marker--fiber {
-  background-color: var(--color-green);
+  background-color: var(--macro-fiber);
 }
 
 .product-list__marker--carbohydrates {
-  background-color: var(--color-orange);
+  background-color: var(--macro-carbohydrates);
 }
 
 .product-list__marker--fats {
-  background-color: var(--color-violet);
+  background-color: var(--macro-fats);
 }

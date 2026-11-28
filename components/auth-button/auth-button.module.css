@@ -6,11 +6,11 @@
 .iconBtn {
   position: relative;
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   background-color: transparent;
-  border: var(--border-width-main) solid var(--color-white-transparent);
+  border: var(--border-width-main) solid var(--line);
   border-radius: 50%;
   cursor: pointer;
   transition:
@@ -21,19 +21,18 @@
 
 .iconBtn:hover,
 .iconBtn[aria-expanded='true'] {
-  background-color: var(--color-white-transparent);
-  border-color: var(--color-white);
+  border-color: var(--fox);
 }
 
 /* head */
 .iconBtn::before {
   content: '';
   position: absolute;
-  top: 6px;
-  left: calc(50% - 8px);
-  width: 12px;
-  height: 12px;
-  border: var(--border-width-main) solid var(--color-white);
+  top: 8px;
+  left: calc(50% - 7px);
+  width: 10px;
+  height: 10px;
+  border: var(--border-width-main) solid var(--ink);
   border-radius: 50%;
 }
 
@@ -41,11 +40,11 @@
 .iconBtn::after {
   content: '';
   position: absolute;
-  top: 20px;
-  left: calc(50% - 13px);
-  width: 22px;
-  height: 22px;
-  border: var(--border-width-main) solid var(--color-white);
+  top: 22px;
+  left: calc(50% - 12px);
+  width: 20px;
+  height: 20px;
+  border: var(--border-width-main) solid var(--ink);
   border-radius: 50%;
 }
 
@@ -56,27 +55,25 @@
   right: 0;
   min-width: 200px;
   padding: 6px 0;
-  background: var(--background);
-  border-radius: var(--radius-main);
-  box-shadow:
-    0 4px 6px rgba(0, 0, 0, 7%),
-    0 10px 20px rgba(0, 0, 0, 12%);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-inner);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
   z-index: 50;
 }
 
 .adminBadge {
   padding: 8px 16px 2px;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: bold;
-  color: var(--color-main);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--fox-text);
 }
 
 .email {
   padding: 2px 16px 8px;
   font-size: 0.85rem;
-  color: #888;
+  color: var(--muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -85,7 +82,7 @@
 
 .divider {
   border: none;
-  border-top: 1px solid var(--color-gray-light);
+  border-top: 1px solid var(--line);
   margin: 2px 0;
 }
 
@@ -105,5 +102,5 @@
 }
 
 .dropdownItem:hover {
-  background-color: var(--color-gray-light);
+  background-color: var(--glass-inset);
 }

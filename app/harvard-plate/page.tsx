@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import HarvardPlate from './components/harvard-plate';
 
 export const metadata: Metadata = {
-  title: 'Foxy Plate',
+  title: 'Тарелочька',
   description: 'Конструктор здорового завтрака, обеда и ужина.',
 };
 

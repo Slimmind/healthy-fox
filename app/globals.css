@@ -1,13 +1,72 @@
 /* stylelint-disable color-function-notation */
 :root {
+  /* Brand palette — fox orange is taken from the logo */
+  --fox: #e87027;
+  --fox-hover: #f08240;
+  --pine: #1e3b2c;
+  --pine-soft: #2a4d3a;
+  --oat: #f6eedd;
+  --leaf: #6fa46b;
+  --grain: #e3b04b;
+  --water: #3fa7c9;
+
+  /* Nutrient colors, shared by the plate, the lists and the graphs */
+  --macro-fiber: var(--leaf);
+  --macro-proteins: var(--fox);
+  --macro-carbohydrates: var(--grain);
+  --macro-fats: var(--water);
+  --on-macro: #16291e;
+  --fox-soft: rgba(232, 112, 39, 35%);
+
+  /* Form controls read these two */
+  --accent-color: var(--ink);
+  --accent-color-transparent: var(--muted);
+
+  /* Theme tokens (light) */
+  --bg: #f7f2e7;
+  --card: #fffdf7;
+  --ink: #16291e;
+  --muted: #55665a;
+  --line: rgba(22, 41, 30, 12%);
+
+  /* Frosted glass: surfaces let the blurred background through */
+  --glass: rgba(255, 255, 255, 55%);
+  --glass-strong: rgba(255, 255, 255, 86%);
+  --glass-border: rgba(255, 255, 255, 75%);
+  --glass-inset: rgba(22, 41, 30, 6%);
+  --glass-shadow:
+    0 12px 40px -16px rgba(22, 41, 30, 22%),
+    inset 0 1px 0 rgba(255, 255, 255, 70%);
+  --glass-blur: blur(18px) saturate(140%);
+  --overlay: rgba(22, 41, 30, 28%);
+
+  /* Soft color patches behind the page */
+  --blob-a: rgba(232, 112, 39, 22%);
+  --blob-b: rgba(111, 164, 107, 26%);
+  --blob-c: rgba(63, 167, 201, 18%);
+
+  /* Selected states and accent surfaces are tinted glass, not solid fills */
+  --panel: rgba(111, 164, 107, 28%);
+  --panel-soft: rgba(111, 164, 107, 18%);
+  --panel-border: rgba(111, 164, 107, 45%);
+  --on-panel: var(--ink);
+  --on-panel-muted: var(--muted);
+  --fox-glass: rgba(232, 112, 39, 82%);
+  --fox-wash: rgba(232, 112, 39, 16%);
+  --fox-wash-border: rgba(232, 112, 39, 32%);
+  --fox-text: #b24a0c;
+  --danger: #b3261e;
+  --danger-soft: rgba(179, 38, 30, 12%);
+
+  /* Legacy tokens used by existing components */
   --transparency: 0.5;
   --transparency-weak: 0.3;
-  --color-main-value: 102, 51, 153;
+  --color-main-value: 30, 59, 44;
   --color-blue-value: 36, 193, 242;
   --color-green-value: 126, 199, 134;
   --color-red-value: 200, 0, 120;
   --color-yellow-value: 218, 165, 32;
-  --color-orange-value: 248, 152, 95;
+  --color-orange-value: 232, 112, 39;
   --color-violet-value: 125, 143, 201;
   --color-white-value: 255, 255, 255;
   --color-gray-value: 205, 205, 205;
@@ -46,21 +105,85 @@
   );
   --color-blue-light: #cccce1;
   --color-gray-light: #efefef;
-  --color-link-active: #e76f25;
-  --radius-main: 10px;
-  --radius-small: 4px;
-  --border-width-main: 2px;
-  --background: #fff;
-  --foreground: #171717;
+  --color-link-active: var(--fox);
+  --background: var(--bg);
+  --foreground: var(--ink);
   --shadow: 0 0 10px 0 var(--color-main-transparent);
   --blur: blur(20px);
+
+  /* Shape and layout */
+  --radius-main: 10px;
+  --radius-small: 4px;
+  --radius-inner: 14px;
+  --radius-card: 26px;
+  --radius-panel: 36px;
+  --border-width-main: 2px;
+  --header-height: 60px;
+  --footer-height: 50px;
+  --page-pad: clamp(16px, 4vw, 40px);
+  --page-max: 1200px;
+
+  /* Type */
+  --font-comfortaa: 'Comfortaa', cursive;
+  --font-roboto: 'Roboto', sans-serif;
+  --font-display:
+    var(--font-comfortaa), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:
+    var(--font-comfortaa), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-post:
+    var(--font-roboto), system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --foreground: #0a0a0a;
-    --background: #ededed;
+:root[data-theme='dark'] {
+  --bg: #0e1913;
+  --card: #15241b;
+  --ink: #f3ebda;
+  --muted: #a9bab0;
+  --line: rgba(243, 235, 218, 12%);
+  --glass: rgba(28, 48, 37, 52%);
+  --glass-strong: rgba(22, 38, 29, 90%);
+  --glass-border: rgba(243, 235, 218, 12%);
+  --glass-inset: rgba(243, 235, 218, 7%);
+  --glass-shadow:
+    0 14px 44px -16px rgba(0, 0, 0, 55%), inset 0 1px 0 rgba(243, 235, 218, 8%);
+  --overlay: rgba(6, 12, 9, 50%);
+  --blob-a: rgba(232, 112, 39, 15%);
+  --blob-b: rgba(111, 164, 107, 20%);
+  --blob-c: rgba(63, 167, 201, 13%);
+  --panel: rgba(111, 164, 107, 24%);
+  --panel-soft: rgba(111, 164, 107, 14%);
+  --panel-border: rgba(111, 164, 107, 40%);
+  --fox-wash: rgba(232, 112, 39, 14%);
+  --fox-wash-border: rgba(240, 138, 75, 30%);
+  --fox-text: #f08a4b;
+  --danger: #ff8a80;
+  --danger-soft: rgba(255, 138, 128, 14%);
+  --color-gray-light: #1f3327;
+  --color-main: #2a4d3a;
+  --color-main-value: 42, 77, 58;
+
+  color-scheme: dark;
+}
+
+/* Without backdrop-filter, translucent surfaces would hurt readability */
+@supports not (backdrop-filter: blur(1px)) {
+  :root,
+  :root[data-theme='dark'] {
+    --glass: var(--card);
+    --glass-strong: var(--card);
   }
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(52rem 38rem at 8% -6%, var(--blob-a), transparent 70%),
+    radial-gradient(46rem 40rem at 100% 12%, var(--blob-b), transparent 70%),
+    radial-gradient(50rem 40rem at 70% 108%, var(--blob-c), transparent 70%);
+  pointer-events: none;
 }
 
 body {
@@ -68,7 +191,8 @@ body {
   max-height: 100dvh;
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-y: auto;
@@ -92,10 +216,26 @@ button {
   vertical-align: top;
   background-color: transparent;
   border: 0;
+  color: inherit;
+  font-family: inherit;
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
-  outline: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fox);
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
 img {
@@ -103,12 +243,20 @@ img {
   max-height: 100%;
 }
 
+input {
+  border: 0;
+}
+
 ul {
   list-style: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

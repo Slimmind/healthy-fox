@@ -5,24 +5,30 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 45%);
-  backdrop-filter: var(--blur);
+  background: var(--overlay);
+  backdrop-filter: blur(10px);
 }
 
 .modal {
   width: 100%;
   max-width: 420px;
+  max-height: calc(100dvh - 32px);
   margin: 16px;
-  padding: 32px;
-  background: var(--background);
-  border-radius: var(--radius-main);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 18%);
+  padding: clamp(24px, 5vw, 36px);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  overflow-y: auto;
 }
 
 .title {
   margin-bottom: 24px;
-  font-size: 1.3rem;
-  font-weight: bold;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .form {
@@ -35,40 +41,51 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.9rem;
-  font-weight: bold;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .input {
-  padding: 10px 14px;
-  font-size: 1rem;
+  min-height: 48px;
+  padding: 10px 16px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-inner);
+  color: var(--ink);
   font-family: inherit;
-  color: var(--foreground);
-  background: var(--background);
-  border: var(--border-width-main) solid var(--color-gray);
-  border-radius: var(--radius-main);
+  font-size: 1rem;
+  font-weight: normal;
   outline: none;
-  transition: border-color 0.2s;
 }
 
 .input:focus {
-  border-color: var(--color-main);
+  outline: 2px solid var(--fox);
 }
 
 .input:disabled {
   opacity: 0.6;
 }
 
+/* Keep the browser's autofill from painting its own background */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  box-shadow: 0 0 0 1000px var(--card) inset;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+}
+
 .error {
   padding: 10px 14px;
-  background: var(--color-red-transparent);
-  border-radius: var(--radius-small);
-  color: var(--color-red);
-  font-size: 0.9rem;
+  background: var(--danger-soft);
+  border-radius: var(--radius-inner);
+  color: var(--danger);
+  font-size: 0.95rem;
 }
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 4px;
 }

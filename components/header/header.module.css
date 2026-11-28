@@ -3,12 +3,25 @@
   top: 0;
   left: 0;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  gap: 12px;
   width: 100%;
-  padding: 10px;
-  background-color: var(--color-main-transparent-weak);
-  backdrop-filter: var(--blur);
-  border-bottom: 1px solid var(--color-main-transparent);
-  z-index: 1;
+  height: var(--header-height);
+  padding: 0 var(--page-pad);
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--line);
+  z-index: 20;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .header {
+    background-color: var(--glass);
+    backdrop-filter: var(--glass-blur);
+  }
+}
+
+@media (min-width: 960px) {
+  .header {
+    gap: 16px;
+  }
 }

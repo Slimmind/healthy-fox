@@ -3,8 +3,8 @@ textarea {
   display: block;
   width: 100%;
   padding: 10px;
-  background-color: var(--color-white);
-  border: var(--border-width-main) solid var(--accent-color);
+  background-color: var(--glass-inset);
+  border: none;
   border-radius: var(--radius-small);
   color: var(--accent-color);
   font-size: 18px;
@@ -28,7 +28,7 @@ label {
   padding: 4px 14px;
   background-color: var(--accent-color);
   border-radius: var(--radius-small) var(--radius-small) 0 0;
-  color: var(--color-white);
+  color: var(--bg);
   font-size: 14px;
   font-weight: bold;
 }
@@ -177,8 +177,8 @@ label + .input__wrap textarea {
 
 .input--invalid label + .input__wrap input,
 .input--invalid label + .input__wrap textarea {
-  border-color: var(--color-red);
   color: var(--color-red);
+  outline: 2px solid var(--color-red);
 }
 
 .input--invalid.input--radio label,
